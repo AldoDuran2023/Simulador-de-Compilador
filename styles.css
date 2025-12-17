@@ -1,0 +1,244 @@
+/* ... (Mantener todo el CSS anterior igual hasta aquí) ... */
+
+:root {
+  --primary-blue: #2c5aa0;
+  --editor-bg: #1e1e1e;
+  --text-color: #333;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f6;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  color: #a03030;
+  text-align: center;
+}
+header p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 30px;
+}
+
+/* EDITOR STYLES */
+.editor-wrapper {
+  position: relative;
+  display: flex;
+  height: 300px; /* Un poco más pequeño para dar espacio a la TS */
+  background-color: var(--editor-bg);
+  border-radius: 5px;
+  border: 1px solid #444;
+  overflow: hidden;
+}
+
+.line-numbers {
+  background-color: #252526;
+  color: #858585;
+  padding: 10px 5px;
+  text-align: right;
+  min-width: 35px;
+  font-family: "Consolas", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  user-select: none;
+  border-right: 1px solid #333;
+}
+
+.code-area {
+  position: relative;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+textarea,
+pre {
+  margin: 0;
+  padding: 10px;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+  word-wrap: normal;
+}
+
+pre {
+  z-index: 1;
+  pointer-events: none;
+}
+textarea {
+  z-index: 2;
+  background: transparent;
+  color: transparent;
+  caret-color: white;
+  resize: none;
+  outline: none;
+}
+
+/* SYNTAX COLORS */
+.hl-keyword {
+  color: #569cd6;
+  font-weight: bold;
+}
+.hl-string {
+  color: #ce9178;
+}
+.hl-comment {
+  color: #6a9955;
+  font-style: italic;
+}
+.hl-number {
+  color: #b5cea8;
+}
+.hl-func {
+  color: #dcdcaa;
+}
+.hl-default {
+  color: #d4d4d4;
+}
+
+/* BOTÓN */
+.btn-analyze {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background-color: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.btn-analyze:hover {
+  background-color: #1e4072;
+}
+
+/* TABLA */
+.table-container {
+  height: 250px; /* Reducido para dar espacio */
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+thead {
+  background-color: var(--primary-blue);
+  color: white;
+  position: sticky;
+  top: 0;
+}
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  font-size: 13px;
+}
+tbody tr:nth-child(even) {
+  background-color: #e8eff9;
+}
+.lexema {
+  font-family: "Consolas", monospace;
+  color: #d63384;
+}
+.token-type {
+  font-weight: bold;
+  color: var(--primary-blue);
+}
+
+/* --- NUEVO: Estilos para la Estructura TS --- */
+.ts-container {
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 15px;
+}
+
+.ts-container h3 {
+  margin: 0 0 10px 0;
+  color: #a03030;
+  font-size: 16px;
+}
+
+.ts-code-block {
+  font-family: "Consolas", monospace;
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 4px;
+  color: #004488;
+}
+
+.ts-header {
+  margin: 0 0 5px 0;
+  font-weight: bold;
+  color: #2c5aa0;
+}
+
+.ts-content {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+  background-color: #f1f1f1;
+  padding: 8px 15px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+}
+
+.btn-tool {
+  background-color: #4a6fa5; /* Un azul un poco más suave que el principal */
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+
+.btn-tool:hover {
+  background-color: #2c5aa0;
+}
+
+.file-name {
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+}

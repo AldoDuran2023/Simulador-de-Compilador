@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analizador Léxico y Tabla de Símbolos</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="./capytec SF.png"
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Tokens, Lexemas y Patrones</h1>
+        <p>Grupo Anacondas</p>
+        <p>Análisis Léxico + Generación de Estructura TS</p>
+      </header>
+
+      <div class="main-content">
+        <div class="input-section">
+          <label>Código Fuente:</label>
+
+          <div class="toolbar">
+            <input
+              type="file"
+              id="fileInput"
+              accept=".js,.txt,.java,.cpp,.html,.css"
+              style="display: none"
+            />
+
+            <button
+              class="btn-tool"
+              onclick="document.getElementById('fileInput').click()"
+            >
+              📂 Abrir Archivo
+            </button>
+
+            <span id="fileNameDisplay" class="file-name"
+              >Ningún archivo seleccionado</span
+            >
+          </div>
+
+          <div class="editor-wrapper">
+            <div class="line-numbers" id="lineNumbers">1</div>
+            <div class="code-area">
+              <pre
+                id="highlighting"
+                aria-hidden="true"
+              ><code class="language-js" id="highlighting-content"></code></pre>
+              <textarea
+                id="codeInput"
+                spellcheck="false"
+                oninput="updateEditor(); syncScroll(this)"
+                onscroll="syncScroll(this)"
+              ></textarea>
+            </div>
+          </div>
+          <button onclick="analizarCodigo()" class="btn-analyze">
+            <span class="icon">⚡</span> Analizar Código
+          </button>
+        </div>
+
+        <div class="output-section">
+          <div class="table-container">
+            <table id="resultsTable">
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Lexema</th>
+                  <th>Patrón</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="ts-container">
+            <h3>Estructura del token en TS</h3>
+            <div class="ts-code-block">
+              <p class="ts-header">Token(Clase, numidentk)</p>
+              <div id="tsOutput" class="ts-content"></div>
+            </div>
+          </div>
+
+          <div id="statusMsg" class="status">Esperando análisis...</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

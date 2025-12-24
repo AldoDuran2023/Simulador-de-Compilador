@@ -242,3 +242,21 @@ tbody tr:nth-child(even) {
   font-size: 13px;
   font-style: italic;
 }
+
+/* --- ESTILOS PARA ERRORES --- */
+
+/* En el editor (Fondo rojo, texto blanco) */
+.hl-error {
+  background-color: #ff0000;
+  color: white;
+  font-weight: bold;
+  border-radius: 2px;
+}
+
+/* En la tabla (Fondo rojizo suave) */
+.row-error {
+  background-color: #ffe6e6 !important; /* Forzar color sobre el gris/blanco */
+  color: #cc0000;
+  font-weight: bold;
+  border-left: 4px solid #cc0000;
+}
